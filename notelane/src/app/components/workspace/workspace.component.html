@@ -1,0 +1,24 @@
+<main
+  id="main-content"
+  class="workspace"
+  [class.sidebar-collapsed]="sidebarCollapsed()"
+  [style.--glow-color]="user()?.glow_color"
+  [style.--sidebar-width]="sidebarCollapsed() ? '0px' : 'clamp(260px, 20vw, 340px)'"
+>
+  <button
+    class="sidebar-toggle"
+    type="button"
+    aria-label="Menu"
+    [attr.aria-expanded]="!sidebarCollapsed()"
+    (click)="toggleSidebar()"
+  >
+    ☰
+  </button>
+  <app-sidebar
+    [onModeChange]="setMode.bind(this)"
+    [onSelectTab]="selectTab.bind(this)"
+    [onLogout]="logout.bind(this)"
+    [onOpenAdmin]="openAdmin.bind(this)"
+  ></app-sidebar>
+  <app-editor [onModeChange]="setMode.bind(this)" [onOpenAdmin]="openAdmin.bind(this)"></app-editor>
+</main>

@@ -1,0 +1,47 @@
+<main class="admin-page" [style.--glow-color]="user()?.glow_color">
+  <button class="back-btn" type="button" (click)="backToNotes()">← Volver a mis notas</button>
+  <div class="admin-container">
+    <header>
+      <h1 class="admin-title">DASHBOARD DE ADMINISTRADOR</h1>
+      @if (stats()) {
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Usuarios</div><div class="stat-number">{{ stats()?.users }}</div></div>
+          <div class="stat-card"><div class="stat-label">Notas de Texto</div><div class="stat-number">{{ stats()?.notes }}</div></div>
+          <div class="stat-card"><div class="stat-label">Tareas</div><div class="stat-number">{{ stats()?.tasks }}</div></div>
+        </div>
+      }
+    </header>
+
+    <h2 class="section-header">Lista de Usuarios</h2>
+    <table class="admin-table">
+      <thead><tr><th>Usuario</th><th>Notas</th><th>Tareas</th><th></th></tr></thead>
+      <tbody>
+        @for (adminUser of adminUsers(); track adminUser.id) {
+          <tr>
+            <td>{{ adminUser.username }}</td>
+            <td>{{ adminUser.note_count }}</td>
+            <td>{{ adminUser.task_count }}</td>
+            <td><button type="button" (click)="deleteUser(adminUser.id)">Eliminar</button></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h2 class="section-header">Usuarios eliminados</h2>
+    <table class="admin-table">
+      <thead><tr><th>Usuario</th><th>Total</th><th></th></tr></thead>
+      <tbody>
+        @for (adminUser of deletedUsers(); track adminUser.id) {
+          <tr>
+            <td>{{ adminUser.username }}</td>
+            <td>{{ adminUser.total_items }}</td>
+            <td>
+              <button type="button" (click)="restoreUser(adminUser.id)">Restaurar</button>
+              <button class="danger" type="button" (click)="hardDeleteUser(adminUser.id)">Borrar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</main>

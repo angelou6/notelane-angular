@@ -1,0 +1,64 @@
+<section class="notes--container">
+  @if (user()?.is_admin && mode() !== 'admin') {
+    <button id="user-icon-link" type="button" (click)="openAdmin()" aria-label="Admin">
+      <img src="images/guest.gif">
+    </button>
+  }
+
+  @if (selected(); as tab) {
+    <div id="editor-wrapper">
+      <input id="title" [(ngModel)]="tab.title" [disabled]="tab.shared || mode() === 'trash'" placeholder="Nombre de nota" />
+
+      @if (tab.type === 'text') {
+        <app-text-editor [tab]="tab"></app-text-editor>
+      } @else {
+        <app-task-list [tab]="tab"></app-task-list>
+      }
+    </div>
+
+    <div class="notes--under">
+      <section id="tags-holder">
+        @if (!tab.shared && mode() !== 'trash') {
+          <button class="button" id="add-tag" type="button" (click)="state.activeDialog.set('tag')">Tag +</button>
+        }
+        <div id="tags">
+          @for (tag of tab.tags; track tag.id) {
+            <span class="tag" [style.background-color]="tag.color">
+              {{ tag.text }}
+              @if (!tab.shared && mode() !== 'trash') {
+                <button type="button" (click)="removeTag(tag)">x</button>
+              }
+            </span>
+          }
+        </div>
+      </section>
+
+      <div class="button-holder">
+        @if (mode() === 'trash') {
+          <button class="button" type="button" (click)="restore(tab)">Restaurar</button>
+          <button class="button danger" type="button" (click)="hardDelete(tab)">Borrar</button>
+        } @else if (tab.shared) {
+          <button class="button" id="copy-note" type="button" (click)="state.activeDialog.set('copy')">Copiar nota</button>
+        } @else {
+          <!-- <button class="button" id="share-note" type="button" (click)="state.activeDialog.set('share')">Compartir nota</button> -->
+          <button class="button" id="update-note" type="button" (click)="save()">Guardar nota</button>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="blank-state">
+      <h2>Selecciona o crea una nota</h2>
+      <p>Las notas, listas y etiquetas apareceran aqui.</p>
+    </div>
+  }
+
+  @if (toast(); as deleteToast) {
+    <div class="popup">
+      <p>Nota eliminada</p>
+      <button class="undo-btn--popup" type="button" (click)="undoDelete()">deshacer ({{ deleteToast.seconds }})</button>
+      <button class="close--popup" type="button" (click)="commitDeleteToast()">X</button>
+    </div>
+  }
+</section>
+
+<app-dialogs></app-dialogs>

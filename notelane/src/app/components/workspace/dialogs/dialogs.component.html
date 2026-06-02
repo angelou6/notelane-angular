@@ -1,0 +1,94 @@
+@if (activeDialog()) {
+  <div class="dialog-backdrop"></div>
+}
+
+@if (activeDialog() === 'note') {
+  <dialog id="note--dialog" open>
+    <form id="noteForm" (ngSubmit)="createFromDialog()">
+      <h3>Nueva Nota</h3>
+      <label for="type">Seleccione el tipo de nota</label>
+      <select name="type" id="type" [(ngModel)]="noteType">
+        <option value="text">Texto simple</option>
+        <option value="tasks">Lista de tareas</option>
+      </select>
+      <input value="CREAR" type="submit">
+      <button type="button" (click)="closeDialog()">CANCELAR</button>
+    </form>
+  </dialog>
+}
+
+@if (activeDialog() === 'save') {
+  <dialog id="save-dialog" open>
+    <h3 class="success-title">Guardado</h3>
+    <p>La nota se ha actualizado correctamente.</p>
+    <button type="button" (click)="closeDialog()">ACEPTAR</button>
+  </dialog>
+}
+
+@if (activeDialog() === 'share') {
+  <dialog id="share--dialog" open>
+    <h3>Compartir</h3>
+    <form id="shareForm" (ngSubmit)="share()">
+      <label for="username">Usuario a compartir</label>
+      <input id="username" type="text" name="username" placeholder="Nombre de usuario..." autocomplete="off" [(ngModel)]="shareUsername">
+      @if (error()) {
+        <p class="form-error">{{ error() }}</p>
+      }
+      <input value="COMPARTIR" type="submit">
+      <button type="button" (click)="closeDialog()">CANCELAR</button>
+    </form>
+  </dialog>
+}
+
+@if (activeDialog() === 'tag') {
+  <dialog id="tag--dialog" open>
+    <h3>Nueva Etiqueta</h3>
+    <form id="tagsForm" (ngSubmit)="addTag()">
+      <label for="tag">Nombre de la etiqueta</label>
+      <input id="tag" name="tag" type="text" placeholder="Ej. Importante" [(ngModel)]="newTag.text">
+      <label for="color">Color</label>
+      <input id="color" name="color" type="color" [(ngModel)]="newTag.color">
+      @if (error()) {
+        <p class="form-error">{{ error() }}</p>
+      }
+      <input value="ANADIR" type="submit">
+    </form>
+    <button type="button" (click)="closeDialog()">CERRAR</button>
+  </dialog>
+}
+
+@if (activeDialog() === 'copy') {
+  <dialog id="copy--dialog" open>
+    <h3>Copiar Nota</h3>
+    <p>Deseas crear una copia de esta nota en tu perfil?</p>
+    <button class="confirm-copy" type="button" (click)="copyShared()">COPIAR</button>
+    <button type="button" (click)="closeDialog()">CANCELAR</button>
+  </dialog>
+}
+
+@if (activeDialog() === 'profile') {
+  <dialog id="profile--dialog" open>
+    <h3>Mi Perfil</h3>
+    <div class="profile-dialog-header">
+      <div class="profile-preview-large">
+        <label id="upload" for="avatar-upload">Subir</label>
+        <input id="avatar-upload" class="hidden-input" type="file" accept="image/*" (change)="uploadAvatar($event)">
+        @if (avatarUrl() && !avatarError()) {
+          <img id="preview-avatar" [src]="avatarUrl()" alt="Avatar" (error)="onAvatarError()">
+        } @else {
+          <div class="preview-letter"><span><p id="letter">{{ user()?.username?.charAt(0)?.toUpperCase() }}</p></span></div>
+        }
+      </div>
+    </div>
+    <form id="color-form" (ngSubmit)="saveProfile()">
+      <label for="profile-username">Usuario:</label>
+      <input id="profile-username" name="username" type="text" [(ngModel)]="profile.username" />
+      <div class="glow-picker">
+        <label>Color del brillo:</label>
+        <input type="color" name="color" [(ngModel)]="profile.glowColor">
+      </div>
+      <button type="submit">GUARDAR CAMBIOS</button>
+    </form>
+    <button id="close-profile" type="button" (click)="closeDialog()">CERRAR</button>
+  </dialog>
+}

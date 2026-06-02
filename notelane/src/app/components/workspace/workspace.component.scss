@@ -1,0 +1,53 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #121212;
+}
+
+#main-content {
+  display: flex;
+  position: relative;
+  min-height: 100vh;
+  background: $shell;
+}
+
+.sidebar-toggle {
+  position: absolute;
+  top: 15px;
+  left: calc(var(--sidebar-width, 0px) + 15px);
+  z-index: 30;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: white;
+  background: #121212;
+  border: 1px solid #333;
+  border-radius: 6px;
+  font-size: 24px;
+  line-height: 1;
+  transition:
+    left 0.4s ease-in-out,
+    transform 0.15s linear,
+    background-color 0.15s linear;
+
+  &:hover {
+    background: #1f1f1f;
+    transform: scale(1.05);
+  }
+}
+
+.back-btn {
+  display: inline-block;
+  margin: 40px 0 0 40px;
+  color: $cyan;
+  background: transparent;
+  border: 0;
+  font-size: 1.1em;
+
+  &:hover {
+    text-shadow: 0 0 10px #00ffff99;
+    transform: translateX(-5px);
+  }
+}

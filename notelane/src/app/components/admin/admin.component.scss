@@ -1,0 +1,116 @@
+@use 'variables' as *;
+
+.admin-page {
+  min-height: 100vh;
+  position: relative;
+  background: $bg;
+}
+
+.admin-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 40px;
+  overflow: auto;
+  color: #e0e0e0;
+}
+
+.back-btn {
+  display: inline-block;
+  margin: 40px 0 0 40px;
+  color: $cyan;
+  background: transparent;
+  border: 0;
+  font-size: 1.1em;
+
+  &:hover {
+    text-shadow: 0 0 10px #00ffff99;
+    transform: translateX(-5px);
+  }
+}
+
+.admin-title {
+  margin: 20px 0 40px;
+  color: $gold;
+  text-align: center;
+  font-size: 3em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #ff8c00;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.stat-card,
+.admin-table {
+  background: $panel;
+  border: 1px solid $line;
+  border-radius: 12px;
+}
+
+.stat-card {
+  padding: 25px;
+  text-align: center;
+}
+
+.stat-number {
+  margin: 10px 0;
+  color: white;
+  font-size: 3.5em;
+  font-weight: 700;
+}
+
+.stat-label,
+.section-header,
+.admin-table th {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.section-header {
+  padding-bottom: 15px;
+  color: white;
+  border-bottom: 1px solid $line;
+}
+
+.admin-table {
+  width: 100%;
+  margin-bottom: 30px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+
+  th,
+  td {
+    padding: 18px;
+    text-align: left;
+    border-bottom: 1px solid $line;
+  }
+
+  th {
+    color: $gold;
+    background: #151515;
+  }
+
+  button {
+    padding: 10px 20px;
+    color: $red;
+    background: transparent;
+    border: 1px solid $red;
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    &:hover {
+      color: white;
+      background: $red;
+      box-shadow: 0 0 10px #dc4e3f66;
+    }
+  }
+}

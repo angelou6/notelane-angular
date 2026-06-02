@@ -1,0 +1,224 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+}
+
+@mixin outline-button($text, $border, $hover-bg, $hover-text, $hover-shadow) {
+  color: $text;
+  background: transparent;
+  border: 1px solid $border;
+  border-radius: 6px;
+
+  &:hover {
+    color: $hover-text;
+    background: $hover-bg;
+    box-shadow: 0 0 15px $hover-shadow;
+  }
+}
+
+.notes--container {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: radial-gradient(circle at top right, #1a1a1a, $bg);
+}
+
+#user-icon-link {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  background: #1d1d1d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid $gold;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ffa50033;
+  z-index: 10;
+
+  img {
+    height: 45px;
+    width: 45px;
+  }
+}
+
+#editor-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#title {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 10px 0;
+  color: white;
+  font-size: 2em;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid $line;
+  outline: 0;
+
+  &:focus {
+    border-bottom-color: $gold;
+  }
+}
+
+.notes--under,
+#tags-holder,
+#tags,
+.button-holder {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.notes--under {
+  justify-content: space-between;
+  margin-top: 1em;
+}
+
+#tags-holder {
+  width: 100%;
+}
+
+#tags {
+  flex-wrap: wrap;
+  margin-left: 10px;
+  gap: 5px;
+}
+
+.tag {
+  padding: 5px 10px;
+  color: #e0e0e0;
+  background: $panel;
+  border: 1px solid $line;
+  border-radius: 4px;
+  font-size: 0.85em;
+
+  button {
+    padding: 0 0 0 8px;
+    color: white;
+    background: none;
+    border: 0;
+
+    &:hover {
+      color: $gold;
+    }
+  }
+}
+
+.button-holder {
+  width: 50%;
+  justify-content: flex-end;
+}
+
+.button {
+  padding: 10px 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 8px;
+}
+
+#add-tag {
+  color: $gold;
+  background: #252525;
+  border: 1px solid $gold;
+
+  &:hover {
+    color: $cyan;
+    border-color: $cyan;
+    box-shadow: 0 0 15px #00e5ff66;
+  }
+}
+
+#share-note,
+#copy-note {
+  @include outline-button($cyan, $cyan, $cyan, black, #00e5ff66);
+}
+
+#update-note {
+  color: black;
+  background: $gold;
+  border: 0;
+  box-shadow: 0 0 10px rgba(255, 165, 0, 0.3);
+
+  &:hover {
+    background: #ffb700;
+    box-shadow: 0 0 20px #ffa50099;
+  }
+}
+
+.blank-state {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #e0e0e0;
+
+  h2 {
+    color: $gold;
+  }
+}
+
+.popup {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 2100;
+  width: 30vw;
+  min-width: 320px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  color: white;
+  background: #252525;
+  border: 1px solid $gold;
+  border-radius: 10px;
+  transform: translateX(-50%);
+
+  p {
+    flex: 1;
+    margin: 0;
+  }
+
+  button {
+    color: $gold;
+    background: transparent;
+    border: 0;
+  }
+
+  .undo-btn--popup {
+    padding: 5px 10px;
+    color: white;
+    border: 1px solid $gold;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .notes--container {
+    height: auto;
+  }
+
+  .notes--under,
+  .button-holder {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}

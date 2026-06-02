@@ -1,0 +1,25 @@
+<main class="auth-shell">
+  <section id="login-container">
+    <h1>{{ authMode() === 'login' ? 'Inicio de sesion' : 'Registrarse' }}</h1>
+
+    <form (ngSubmit)="submitAuth()" class="auth-form">
+      <input name="username" placeholder="Username" [(ngModel)]="auth_form.username" autocomplete="username" required />
+      <input name="password" placeholder="Contrasena" type="password" [(ngModel)]="auth_form.password" autocomplete="current-password" required />
+      @if (authMode() === 'register') {
+        <input name="confirm" placeholder="Confirmar contrasena" type="password" [(ngModel)]="auth_form.confirm" autocomplete="new-password" required />
+        <label class="checkline">
+          <input name="admin" type="checkbox" [(ngModel)]="auth_form.admin" />
+          Soy un admin
+        </label>
+      }
+      @if (error()) {
+        <p class="form-error">{{ error() }}</p>
+      }
+      <input class="form--button" type="submit" [value]="authMode() === 'login' ? 'Iniciar Sesion' : 'Registrarse'" />
+    </form>
+
+    <button class="link-button" type="button" (click)="toggleAuthMode()">
+      {{ authMode() === 'login' ? 'Crear una cuenta' : 'Ya tengo cuenta' }}
+    </button>
+  </section>
+</main>

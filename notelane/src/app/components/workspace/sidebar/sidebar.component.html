@@ -1,0 +1,56 @@
+<aside id="tab-container">
+  <div id="user-profile-section" [title]="user()?.username" (click)="openProfileDialog()">
+    @if (avatarUrl() && !avatarError()) {
+      <img class="profile-avatar-img" [src]="avatarUrl()" alt="Avatar" (error)="onAvatarError()">
+    } @else {
+      <div id="profile-initial" class="profile-avatar-letter">
+        {{ user()?.username?.charAt(0)?.toUpperCase() }}
+      </div>
+    }
+  </div>
+
+  @if (user()?.is_admin) {
+    <div class="user-role-badge role-admin">ADMINISTRADOR</div>
+  }
+
+  <div class="tab--content" id="tabs-mine">
+    <div id="tag-filter-container">
+      @if (mode() === 'own' && tags().length) {
+          <div class="tag-section-header">Etiquetas</div>
+          <button class="tag-filter-btn all-tags" type="button" [class.active]="selectedTagId() === null" (click)="filterByTag(null)">Todas</button>
+          @for (tag of tags(); track tag.id) {
+            <button class="tag-filter-btn" type="button" [class.active]="selectedTagId() === tag.id" (click)="filterByTag(tag.id)">
+              <span class="tag-dot" [style.background]="tag.color"></span>{{ tag.text }}
+            </button>
+          }
+      }
+    </div>
+
+    <div class="tabs" id="user-notes">
+      @for (tab of visibleTabs(); track tab.type + '-' + tab.id) {
+        <button class="tab" [class.selected]="selected()?.id === tab.id && selected()?.type === tab.type" type="button" (click)="selectTab(tab)">
+          <a>
+            <span class="tab-icon">{{ tab.type === 'text' ? '▤' : '☑' }}</span>
+            {{ tab.title }}
+          </a>
+          @if (!tab.shared && mode() === 'own') {
+            <span class="delete-note" (click)="requestDelete(tab); $event.stopPropagation()">x</span>
+          }
+        </button>
+      } @empty {
+        <p class="empty">Sin elementos</p>
+      }
+    </div>
+    @if (mode() === 'own') {
+      <button id="newnote" type="button" (click)="openCreateDialog()">+ Anadir Notas</button>
+    }
+  </div>
+
+  <div id="tab--bottom">
+    <!-- <div> -->
+    <!--   <button class="tablink" [class.active]="mode() === 'own'" type="button" (click)="setMode('own')">Mis notas</button> -->
+    <!--   <button class="tablink" [class.active]="mode() === 'shared'" type="button" (click)="setMode('shared')">Compartidas</button> -->
+    <!-- </div> -->
+    <button id="logout" type="button" (click)="logout()">Cerrar sesion</button>
+  </div>
+</aside>

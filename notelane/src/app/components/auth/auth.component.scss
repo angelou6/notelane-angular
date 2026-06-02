@@ -1,0 +1,100 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.auth-shell {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: $shell-bg;
+}
+
+#login-container {
+  width: min(400px, 90vw);
+  padding: 40px;
+  color: white;
+  text-align: center;
+  background: $panel-bg;
+  border: 1px solid $line;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px #0008;
+
+  h1 {
+    margin: 0 0 30px;
+    color: $gold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px #ffa50066;
+  }
+
+  form {
+    display: grid;
+    gap: 15px;
+  }
+
+  input:not([type='submit']) {
+    padding: 15px;
+    color: $text;
+    background: #121212;
+    border: 1px solid $line;
+    border-radius: 6px;
+    outline: 0;
+
+    &:focus {
+      color: white;
+      border-color: $cyan;
+      box-shadow: 0 0 10px #00e5ff33;
+    }
+  }
+
+  input[type='submit'] {
+    margin-top: 10px;
+    padding: 15px;
+    color: black;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: $gold;
+    border: 0;
+    border-radius: 6px;
+
+    &:hover {
+      background: $gold-hover;
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px #ffa500bf;
+    }
+  }
+
+  .link-button {
+    margin-top: 20px;
+    color: $cyan;
+    background: none;
+    border: 0;
+
+    &:hover {
+      color: white;
+      text-shadow: 0 0 8px $cyan;
+    }
+  }
+}
+
+.checkline {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  color: $text;
+
+  input {
+    width: auto;
+  }
+}
+
+.form-error {
+  margin: 0;
+  color: #ffb4b4;
+}
+

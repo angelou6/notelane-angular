@@ -1,0 +1,33 @@
+<section id="task-list-container">
+  @if (!tab.shared && mode() !== 'trash') {
+    <form id="task--add" (ngSubmit)="addTaskItem()">
+      <input type="text" name="taskDescription" [(ngModel)]="taskDescription" placeholder="Nueva tarea..." required autocomplete="off" />
+      <input type="submit" value="Anadir" />
+    </form>
+  }
+  <h3>Pendientes</h3>
+  <ul>
+    @for (item of pendingTasks(); track item.id) {
+      <li>
+        <input type="checkbox" [checked]="item.done" [disabled]="tab.shared || mode() === 'trash'" (change)="toggleTask(item)" />
+        <input #taskInput class="task-input" [attr.completed]="item.done ? true : null" [value]="item.description" [disabled]="tab.shared || mode() === 'trash'" [readonly]="editingTaskId() !== item.id" />
+        @if (!tab.shared && mode() !== 'trash') {
+          <button class="edit-btn" type="button" (click)="toggleEditTask(item, taskInput)">{{ editingTaskId() === item.id ? 'Guardar' : 'editar' }}</button>
+          <div class="item-form"><button class="delete-btn" type="button" (click)="deleteTaskItem(item)">borrar</button></div>
+        }
+      </li>
+    }
+  </ul>
+  <h3>Completadas</h3>
+  <ul>
+    @for (item of completedTasks(); track item.id) {
+      <li>
+        <input type="checkbox" checked [disabled]="tab.shared || mode() === 'trash'" (change)="toggleTask(item)" />
+        <input #taskInput class="task-input" completed [value]="item.description" [disabled]="tab.shared || mode() === 'trash'" [readonly]="editingTaskId() !== item.id" />
+        @if (!tab.shared && mode() !== 'trash') {
+          <div class="item-form"><button class="delete-btn" type="button" (click)="deleteTaskItem(item)">borrar</button></div>
+        }
+      </li>
+    }
+  </ul>
+</section>

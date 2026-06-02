@@ -1,0 +1,134 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+
+%task-action {
+  padding: 4px 8px;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 0.75em;
+  text-transform: uppercase;
+}
+
+#task-list-container {
+  height: 100%;
+  padding: 10px;
+  overflow-y: auto;
+  color: #e0e0e0;
+  background: $panel;
+  border: 1px solid $line;
+  border-radius: 12px;
+  box-shadow: inset 0 0 20px #0008;
+
+  h3 {
+    margin: 20px 0 10px;
+    padding-bottom: 5px;
+    color: $gold;
+    border-bottom: 1px solid $line;
+    font-size: 1em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 12px;
+  }
+
+  input[type='checkbox'] {
+    margin-right: 15px;
+    transform: scale(1.3);
+    accent-color: $cyan;
+  }
+}
+
+#task--add {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+
+  input[type='text'] {
+    flex: 1;
+    padding: 10px;
+    color: white;
+    background: #0a0a0a;
+    border: 1px solid $line;
+    border-radius: 6px;
+  }
+
+  input[type='submit'] {
+    width: 10em;
+    padding: 10px 20px;
+    color: $gold;
+    background: #252525;
+    border: 1px solid $gold;
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    &:hover {
+      color: $cyan;
+      border-color: $cyan;
+      box-shadow: 0 0 15px $light-blue;
+    }
+  }
+}
+
+.task-input {
+  width: 87%;
+  color: white;
+  background: transparent;
+  border-bottom: none;
+  border: 0;
+  outline: 0;
+
+  &:focus {
+    border-bottom: 1px solid $gold;
+  }
+
+  &[completed] {
+    color: #555;
+    border: none;
+    text-decoration: line-through;
+  }
+}
+
+.edit-btn,
+.delete-btn {
+  @extend %task-action;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.edit-btn {
+  color: $cyan;
+  border: 1px solid $cyan;
+
+  &:hover {
+    color: black;
+    background: $cyan;
+    box-shadow: 0 0 10px $cyan;
+  }
+}
+
+.delete-btn {
+  color: $red;
+  border: 1px solid $red;
+
+  &:hover {
+    color: white;
+    background: $red;
+    box-shadow: 0 0 10px $red;
+  }
+}
